@@ -42,9 +42,13 @@ fonts/                     Font assets
 vendor/                    Frontend dependencies
 ```
 
+## Download the complete project
+
+The repository contains the browsable source code and the complete prepared project archive, including images, fonts and bundled dependencies. For local execution, download [`Car-Rental-Management-System-FYP.zip`](Car-Rental-Management-System-FYP.zip) and extract it into a folder named `car-rental`. Binary assets are packaged in the ZIP rather than expanded into the repository tree.
+
 ## Local setup (XAMPP)
 
-1. Copy the project folder into XAMPP's `htdocs` directory, naming it `car-rental`.
+1. Extract the complete project ZIP and copy the project folder into XAMPP's `htdocs` directory, naming it `car-rental`.
 2. Start Apache and MySQL in XAMPP.
 3. Open phpMyAdmin at `http://localhost/phpmyadmin/` and import `database/schema.sql`.
 4. Configure PHP environment variables `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` if your local database differs from the defaults. Never commit a real password.
