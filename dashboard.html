@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+     <title>Car Rental Website</title>
+
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+     <meta name="description" content="">
+     <meta name="keywords" content="">
+     <meta name="author" content="">
+     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+     <link rel="stylesheet" href="css/bootstrap.min.css">
+     <link rel="stylesheet" href="css/font-awesome.min.css">
+     <link rel="stylesheet" href="css/owl.carousel.css">
+     <link rel="stylesheet" href="css/owl.theme.default.min.css">
+
+     <!-- MAIN CSS -->
+     <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+
+     <!-- PRE LOADER -->
+     <section class="preloader">
+          <div class="spinner">
+               <span class="spinner-rotate"></span>
+          </div>
+     </section>
+
+
+     <!-- MENU -->
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+
+                    <!-- lOGO TEXT HERE -->
+                    <a href="#" class="navbar-brand">Car Rental Website</a>
+               </div>
+
+               <!-- MENU LINKS -->
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-nav-first">
+                         <li><a href="index.html">Home</a></li>
+                         <li><a href="fleet.html">Fleet</a></li>
+                         <li><a href="offers.html">Offers</a></li>
+                         <li class="dropdown">
+                              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">About<span class="caret"></span></a>
+                              
+                              <ul class="dropdown-menu">
+                                   <li><a href="blog-posts.html">Blog</a></li>
+                                   <li><a href="about-us.html">About Us</a></li>
+                                   <li><a href="team.html">Team</a></li>
+                                   <li><a href="testimonials.html">Testimonials</a></li>
+                                   <li><a href="terms.html">Terms</a></li>
+                              </ul>
+                         </li>
+                         <li><a href="contact.html">Contact Us</a></li>
+                    </li>
+                    <li class="active"><a href="dashboard.html">Admin Dashboard</a></li>
+                    </ul>
+               </div>
+
+          </div>
+     </section>
+
+    <div class="container">
+        <h1 class="mt-5">Car Rental Bookings</h1>
+        
+        <table id="bookingTable" class="table table-bordered mt-3">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Pickup Location</th>
+                    <th>Return Location</th>
+                    <th>Pickup Date/Time</th>
+                    <th>Return Date/Time</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody id="bookingTableBody">
+                <!-- Data will be inserted here dynamically -->
+            </tbody>
+        </table>
+    </div>
+         <!-- FOOTER -->
+         <footer id="footer">
+            <div class="container">
+                 <div class="row">
+  
+                      <div class="col-md-4 col-sm-6">
+                           <div class="footer-info">
+                                <div class="section-title">
+                                     <h2>Pakistan</h2>
+                                </div>
+                                <address>
+                                     <p>Islamabad <br>F-8 Markaz</p>
+                                </address>
+  
+                                <ul class="social-icon">
+                                     <li><a href="#" class="fa fa-facebook-square" attr="facebook icon"></a></li>
+                                     <li><a href="#" class="fa fa-twitter"></a></li>
+                                     <li><a href="#" class="fa fa-instagram"></a></li>
+                                </ul>
+  
+                                <div class="copyright-text"> 
+                                     <p>Copyright &copy; 2024 Car Rental Booking</p>
+                                </div>
+                           </div>
+                      </div>
+
+                      <div class="col-md-4 col-sm-6">
+                        <div class="footer-info">
+                             <div class="section-title">
+                                  <h2>Contact Info</h2>
+                             </div>
+                             <address>
+                                  <p>03317272280</p>
+                                  <p><a href="mailto:contact@company.com">contact@company.com</a></p>
+                             </address>
+
+                             <div class="footer_menu">
+                                  <h2>Quick Links</h2>
+                                  <ul>
+                                       <li><a href="index.html">Home</a></li>
+                                       <li><a href="about-us.html">About Us</a></li>
+                                       <li><a href="terms.html">Terms & Conditions</a></li>
+                                       <li><a href="contact.html">Contact Us</a></li>
+                                  </ul>
+                             </div>
+                        </div>
+                   </div>
+
+
+    <!-- Include JavaScript -->
+    <script>
+        // JavaScript to fetch data from PHP and insert into table
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fetch data from the PHP script
+            fetch('php/fetch_bookings.php')  // Adjust the path if necessary
+            .then(response => response.json())
+            .then(data => {
+                // Reference to the table body
+                const tableBody = document.getElementById('bookingTableBody');
+                
+                // Clear any existing rows (if any)
+                tableBody.innerHTML = '';
+
+                // Loop through the fetched data and create rows
+                data.forEach(booking => {
+                    const row = document.createElement('tr');
+                    
+                    // Insert the data into each table cell
+                    row.innerHTML = `
+                        <td>${booking.pickup_location}</td>
+                        <td>${booking.return_location}</td>
+                        <td>${booking.pickup_datetime}</td>
+                        <td>${booking.return_datetime}</td>
+                        <td>${booking.full_name}</td>
+                        <td>${booking.email}</td>
+                        <td>${booking.phone}</td>
+                    `;
+                    
+                    // Append the row to the table body
+                    tableBody.appendChild(row);
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching bookings:', error);
+                alert('There was an error fetching the booking data.');
+            });
+        });
+    </script>
+         <!-- SCRIPTS -->
+         <script src="js/jquery.js"></script>
+         <script src="js/bootstrap.min.js"></script>
+         <script src="js/owl.carousel.min.js"></script>
+         <script src="js/smoothscroll.js"></script>
+         <script src="js/custom.js"></script>
+</body>
+</html>

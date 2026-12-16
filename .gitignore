@@ -1,0 +1,14 @@
+# Local configuration and private data
+.env
+.env.*
+!.env.example
+*.log
+*.ibd
+*.frm
+*.sqlite*
+*.sql.gz
+database/backup*
+database/dump*
+.vscode/
+.DS_Store
+Thumbs.db
